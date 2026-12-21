@@ -1012,3 +1012,8 @@ body.lock .soc{opacity:0;visibility:hidden}
 @media (max-width:760px){.ilus span{width:clamp(150px,52vw,220px)}.ilus::before,.ilus::after{max-width:14vw}}
 .ilus span{background:var(--ac)}.ilus span.rv.in{opacity:.9}
 .t-bs .ilus span,.ilus.z-bs span{background:var(--rose)}
+
+/* palabra grande del encabezado: entera, en su propia fila y sin nada encima (v14) */
+.hx-word{position:relative;z-index:0;grid-column:1/-1;order:9;align-self:end;left:auto;bottom:auto;display:block;font-size:clamp(4.2rem,12.5vw,13rem);line-height:1.18;padding:0 .08em .06em 0;margin:0;opacity:.55;overflow:visible}
+.hx-scroll{left:auto;right:clamp(1.4rem,5vw,6rem);bottom:1.8rem}
+@media (max-width:900px){.hx-word{font-size:clamp(3.2rem,17vw,7rem);line-height:1.2}}
