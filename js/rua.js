@@ -97,10 +97,38 @@
   });
 
   /* galería: filtros + visor */
+  /* galeria: se muestran unas cuantas y un boton va sumando mas (sin recolocar las que ya estan) */
+  var gal=$('.gallery'),galItems=gal?$$('.gi',gal):[],STEP=12,shown=STEP,filt='all',gcols=[],gmore,gcount,gbtn;
+  function gn(){return innerWidth<900?2:3}
+  function gmatch(g){return filt==='all'||g.dataset.c===filt}
+  function grender(grow){
+    var n=gn(),list=galItems.filter(gmatch),keep=list.slice(0,shown);
+    if(!gcols.length||gcols.length!==n||!grow){
+      gal.innerHTML='';gcols=[];gal.style.setProperty('--n',n);
+      for(var i=0;i<n;i++){var c=document.createElement('div');c.className='gcol';gal.appendChild(c);gcols.push(c)}
+      galItems.forEach(function(g){g.classList.toggle('hide',!gmatch(g));g.style.animation=''});
+      keep.forEach(function(g,k){gcols[k%n].appendChild(g);g.classList.add('in')});
+    }else{
+      var from=gal.querySelectorAll('.gi').length;
+      keep.slice(from).forEach(function(g,k){gcols[(from+k)%n].appendChild(g);g.classList.add('in');g.style.animation='giIn .9s var(--ease) both';g.style.animationDelay=(k*70)+'ms'});
+    }
+    gmore.hidden=list.length<=STEP;
+    gcount.textContent='Mostrando '+keep.length+' de '+list.length;
+    gbtn.hidden=list.length-keep.length<=0;
+  }
+  if(gal){
+    gmore=document.createElement('div');gmore.className='gal-more';
+    gcount=document.createElement('p');gcount.className='gal-count';
+    gbtn=document.createElement('button');gbtn.type='button';gbtn.className='btn btn-ghost';gbtn.innerHTML='Ver m\u00e1s trabajos<span class="ar" aria-hidden="true"></span>';
+    gmore.appendChild(gcount);gmore.appendChild(gbtn);gal.parentNode.insertBefore(gmore,gal.nextSibling);
+    gbtn.addEventListener('click',function(){shown+=STEP;grender(true)});
+    grender(false);
+    var gw=gn();addEventListener('resize',function(){if(gn()!==gw){gw=gn();grender(false)}});
+  }
   $$('.filters button').forEach(function(b){b.addEventListener('click',function(){
     $$('.filters button').forEach(function(x){x.classList.toggle('on',x===b)});
-    $$('.gi').forEach(function(g){g.classList.toggle('hide',b.dataset.f!=='all'&&g.dataset.c!==b.dataset.f)})})});
-  var gis=$$('.gi');
+    filt=b.dataset.f;shown=STEP;if(gal)grender(false)})});
+  var gis=galItems.length?galItems:$$('.gi');
   if(gis.length){
     var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Visor de imágenes');
     lb.innerHTML='<img alt=""><p></p><button class="lb-x" type="button" aria-label="Cerrar">×</button><button class="lb-p" type="button" aria-label="Anterior">‹</button><button class="lb-n" type="button" aria-label="Siguiente">›</button>';

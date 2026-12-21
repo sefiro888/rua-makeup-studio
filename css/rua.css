@@ -1017,3 +1017,13 @@ body.lock .soc{opacity:0;visibility:hidden}
 .hx-word{position:relative;z-index:0;grid-column:1/-1;order:9;align-self:end;left:auto;bottom:auto;display:block;font-size:clamp(4.2rem,12.5vw,13rem);line-height:1.18;padding:0 .08em .06em 0;margin:0;opacity:.55;overflow:visible}
 .hx-scroll{left:auto;right:clamp(1.4rem,5vw,6rem);bottom:1.8rem}
 @media (max-width:900px){.hx-word{font-size:clamp(3.2rem,17vw,7rem);line-height:1.2}}
+
+/* galeria por tandas (v15) */
+.gallery{columns:auto;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1.2rem;align-items:start}
+.gcol{display:flex;flex-direction:column;gap:1.2rem;min-width:0}
+.gcol .gi{margin-bottom:0}
+@keyframes giIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.gal-more{display:grid;justify-items:center;gap:1.2rem;margin-top:3rem}
+.gal-more[hidden],.gal-more button[hidden]{display:none}
+.gal-count{margin:0;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--fg2)}
+@media (max-width:900px){.gallery,.gcol{gap:.8rem}}
