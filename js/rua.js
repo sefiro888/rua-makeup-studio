@@ -27,6 +27,7 @@
       });
     })(el);
   }
+  window.RuaSplit=splitWords;
   if(!reduce)$$('[data-split]').forEach(splitWords);
   var heroH=$$('.hero [data-split],.hx [data-split]');
   function showHero(){heroH.forEach(function(h){h.classList.add('split-on')})}
@@ -98,6 +99,9 @@
 
   /* galería: filtros + visor */
   /* galeria: se muestran unas cuantas y un boton va sumando mas (sin recolocar las que ya estan) */
+  function tt(k,v,d){return window.RuaT?window.RuaT(k,v):d}
+  var gstat=[0,0];function glabels(){if(gcount)gcount.textContent=tt('gcount',{a:gstat[0],b:gstat[1]},'Mostrando '+gstat[0]+' de '+gstat[1]);if(gbtn)gbtn.innerHTML=tt('gmore',null,'Ver m\u00e1s trabajos')+'<span class="ar" aria-hidden="true"></span>'}
+  addEventListener('rualang',function(){glabels()});
   var gal=$('.gallery'),galItems=gal?$$('.gi',gal):[],STEP=12,shown=STEP,filt='all',gcols=[],gmore,gcount,gbtn;
   function gn(){return innerWidth<900?2:3}
   function gmatch(g){return filt==='all'||g.dataset.c===filt}
@@ -113,13 +117,13 @@
       keep.slice(from).forEach(function(g,k){gcols[(from+k)%n].appendChild(g);g.classList.add('in');g.style.animation='giIn .9s var(--ease) both';g.style.animationDelay=(k*70)+'ms'});
     }
     gmore.hidden=list.length<=STEP;
-    gcount.textContent='Mostrando '+keep.length+' de '+list.length;
+    gstat=[keep.length,list.length];glabels();
     gbtn.hidden=list.length-keep.length<=0;
   }
   if(gal){
     gmore=document.createElement('div');gmore.className='gal-more';
     gcount=document.createElement('p');gcount.className='gal-count';
-    gbtn=document.createElement('button');gbtn.type='button';gbtn.className='btn btn-ghost';gbtn.innerHTML='Ver m\u00e1s trabajos<span class="ar" aria-hidden="true"></span>';
+    gbtn=document.createElement('button');gbtn.type='button';gbtn.className='btn btn-ghost';glabels();
     gmore.appendChild(gcount);gmore.appendChild(gbtn);gal.parentNode.insertBefore(gmore,gal.nextSibling);
     gbtn.addEventListener('click',function(){shown+=STEP;grender(true)});
     grender(false);
@@ -130,8 +134,8 @@
     filt=b.dataset.f;shown=STEP;if(gal)grender(false)})});
   var gis=galItems.length?galItems:$$('.gi');
   if(gis.length){
-    var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Visor de imágenes');
-    lb.innerHTML='<img alt=""><p></p><button class="lb-x" type="button" aria-label="Cerrar">×</button><button class="lb-p" type="button" aria-label="Anterior">‹</button><button class="lb-n" type="button" aria-label="Siguiente">›</button>';
+    var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label',tt('lb',null,'Visor de imágenes'));
+    lb.innerHTML='<img alt=""><p></p><button class="lb-x" type="button" aria-label="'+tt('close',null,'Cerrar')+'">×</button><button class="lb-p" type="button" aria-label="'+tt('prev',null,'Anterior')+'">‹</button><button class="lb-n" type="button" aria-label="'+tt('next',null,'Siguiente')+'">›</button>';
     document.body.appendChild(lb);var li=0,lim=$('img',lb),lp=$('p',lb);
     function vis(){return gis.filter(function(g){return !g.classList.contains('hide')})}
     function show(n){var v=vis();li=(n+v.length)%v.length;var im=$('img',v[li]);lim.src=im.src;lim.alt=im.alt;lp.textContent=$('figcaption',v[li]).textContent}
@@ -160,7 +164,7 @@
     var n=$('[data-note]',form);
     if(CONTACT.wa){window.open('https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponent(text),'_blank')}
     else{try{navigator.clipboard.writeText(text)}catch(e){}window.open(CONTACT.ig,'_blank');
-      if(n)n.textContent='Hemos copiado tu mensaje. Pégalo en el chat de Instagram que se acaba de abrir.'}
+      if(n)n.textContent=tt('copied',null,'Hemos copiado tu mensaje. Pégalo en el chat de Instagram que se acaba de abrir.')}
   }
   var fq=$('[data-quote]');if(fq)fq.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(fq);
     send('Hola Viviana, soy '+d.get('n')+'. Nos casamos el '+(d.get('f')||'(fecha por confirmar)')+' en '+(d.get('l')||'(lugar por confirmar)')+'. Necesito maquillaje y peinado para '+d.get('p')+' persona(s). Estilo: '+(d.get('e')||'')+'. '+(d.get('m')||''),fq)});
